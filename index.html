@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisis Korelasi - Matematika Kelas 10</title>
+    <title>Analisis Korelasi - Matematika Kelas 12</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -97,7 +97,7 @@
                     </div>
                     <div>
                         <h1 class="font-bold text-xl tracking-tight text-slate-900 leading-none">StatMatika</h1>
-                        <span class="text-xs text-brand-600 font-semibold tracking-wide">KELAS 10 SMA</span>
+                        <span class="text-xs text-brand-600 font-semibold tracking-wide">KELAS 12 SMA</span>
                     </div>
                 </div>
 
@@ -475,6 +475,63 @@
                                 <div id="feedback-q5" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
                             </div>
 
+                             <!-- Soal 5 -->
+                             <div class="quiz-item">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded text-sm mt-0.5">06</span>
+                                    <p class="font-bold text-lg text-slate-800">
+                                        Perhatikan tabel data berikut. Berdasarkan data tersebut, berapakah nilai koefisien korelasi Pearson (r)?
+                                    </p>
+                                </div>
+
+                                <!-- TABEL DATA -->
+                                <div class="pl-11 mb-4">
+                                    <table class="border border-slate-300 rounded-lg overflow-hidden text-center text-sm">
+                                        <thead class="bg-slate-100">
+                                            <tr>
+                                                <th class="border border-slate-300 px-4 py-2">Variabel X</th>
+                                                <th class="border border-slate-300 px-4 py-2">Variabel Y</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border border-slate-300 px-4 py-2">1</td>
+                                                <td class="border border-slate-300 px-4 py-2">2</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-slate-300 px-4 py-2">2</td>
+                                                <td class="border border-slate-300 px-4 py-2">1</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-slate-300 px-4 py-2">3</td>
+                                                <td class="border border-slate-300 px-4 py-2">3</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- OPSI JAWABAN -->
+                                <div class="space-y-3 pl-11">
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q6" value="A" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">1,0</span>
+                                    </label>
+
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q6" value="B" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">-0,5</span>
+                                    </label>
+
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q6" value="C" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">0,5</span>
+                                    </label>
+
+                                </div>
+
+                                <div id="feedback-q6" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
+                            </div>
+
                         </div>
 
                         <!-- Action Buttons -->
@@ -624,115 +681,120 @@
             document.getElementById('rBar').style.width = percentage;
         }
 
-        // --- 3. SISTEM KUIS ---
-        const answers = { q1: 'B', q2: 'B', q3: 'A', q4: 'B', q5: 'C' };
-        const explanations = {
-            q1: "Korelasi Positif = Searah (X naik, Y naik).",
-            q2: "Rentang korelasi selalu -1 hingga 1.",
-            q3: "KD = 0.5² × 100% = 25%.",
-            q4: "Populasi menggunakan simbol Yunani ρ (rho).",
-            q5: "Acak berarti tidak ada pola linear (r ≈ 0)."
-        };
-
-        function submitQuiz() {
-            // Validasi Nama
-            const namaInput = document.getElementById('namaSiswa');
-            const nama = namaInput.value.trim();
-            if (!nama) {
-                alert("Mohon isi Nama Lengkap terlebih dahulu!");
-                namaInput.focus();
-                return;
-            }
-
-            let score = 0;
-            let total = 5;
-            let form = document.getElementById('quizForm');
-            let formData = new FormData(form);
-
-            // Cek Jawaban
-            for (let i = 1; i <= total; i++) {
-                let qKey = `q${i}`;
-                let userAnswer = formData.get(qKey);
-                let feedbackDiv = document.getElementById(`feedback-q${i}`);
-                
-                // Reset styling
-                feedbackDiv.classList.add('hidden');
-                feedbackDiv.className = "hidden mt-3 ml-11 p-4 rounded-xl text-sm border";
-
-                if (userAnswer) {
-                    feedbackDiv.classList.remove('hidden');
-                    if (userAnswer === answers[qKey]) {
-                        score += 20;
-                        feedbackDiv.innerHTML = `<div class="flex items-center gap-2 font-bold text-green-700 mb-1"><i class="ph-bold ph-check-circle"></i> Benar</div><div class="text-green-800">${explanations[qKey]}</div>`;
-                        feedbackDiv.classList.add('bg-green-50', 'border-green-200');
-                    } else {
-                        feedbackDiv.innerHTML = `<div class="flex items-center gap-2 font-bold text-red-700 mb-1"><i class="ph-bold ph-x-circle"></i> Kurang Tepat</div><div class="text-red-800">${explanations[qKey]}</div>`;
-                        feedbackDiv.classList.add('bg-red-50', 'border-red-200');
-                    }
-                }
-            }
-
-            // Tampilkan Hasil & Analisis
-            document.getElementById('scoreResult').classList.remove('hidden');
-            document.getElementById('finalScore').innerText = score;
-            document.getElementById('resultNameDisplay').innerText = `Siswa: ${nama}`;
-            
-            // Logika Analisis Deskriptif
-            let analysis = "";
-            if (score === 100) {
-                analysis = `Luar biasa, <strong>${nama}</strong>! Kamu menjawab semua soal dengan sempurna. Ini menunjukkan pemahaman konsep korelasi, perhitungan Pearson, dan determinasi yang sangat matang. Kamu siap untuk materi statistik tingkat lanjut!`;
-            } else if (score >= 80) {
-                analysis = `Kerja bagus, <strong>${nama}</strong>! Pemahamanmu sudah sangat solid. Hanya ada sedikit kesalahan kecil, mungkin karena kurang teliti. Coba tinjau kembali bagian yang salah, kamu pasti bisa sempurna di kesempatan berikutnya!`;
-            } else if (score >= 60) {
-                analysis = `Halo <strong>${nama}</strong>, kamu sudah memahami dasar-dasarnya dengan cukup baik. Namun, ada beberapa konsep spesifik (mungkin rumus atau interpretasi) yang perlu diperdalam lagi. Jangan ragu membaca ulang materi di atas ya.`;
-            } else {
-                analysis = `Tetap semangat, <strong>${nama}</strong>! Sepertinya materi ini masih baru buatmu. Jangan khawatir, statistik memang butuh ketelitian. Coba perhatikan lagi grafik dan rumus dasarnya pelan-pelan, lalu coba kuis ini lagi.`;
-            }
-            
-            document.getElementById('analysisText').innerHTML = analysis;
-            
-            // Scroll ke hasil
-            document.getElementById('scoreResult').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function resetQuiz() {
-            document.getElementById('quizForm').reset();
-            document.getElementById('scoreResult').classList.add('hidden');
-            for (let i = 1; i <= 5; i++) {
-                document.getElementById(`feedback-q${i}`).classList.add('hidden');
-            }
-            window.scrollTo({ top: document.getElementById('lkpd').offsetTop, behavior: 'smooth' });
-        }
-
-
-
-        // === KIRIM DATA KE GOOGLE SHEET ===
-const payload = {
-    nama: nama,
-    q1: formData.get("q1"),
-    q2: formData.get("q2"),
-    q3: formData.get("q3"),
-    q4: formData.get("q4"),
-    q5: formData.get("q5")
+ // --- SISTEM KUIS ---
+const answers = {
+    q1: 'B',
+    q2: 'B',
+    q3: 'A',
+    q4: 'B',
+    q5: 'C',
+    q6: 'C'
 };
 
-// === KIRIM DATA KE GOOGLE SHEET ===
-fetch(
-  "https://script.google.com/macros/s/AKfycbyOUjR9H35ZHWnsrAJhBVkjT5IUxAT1L8XngB9jA6aCh1la4DQwfUWGJu0sjqHePD1TXQ/exec",
-  {
-    method: "POST",
-    body: formData // ⬅️ PENTING
-  }
-)
-.then(res => res.text())
-.then(res => {
-    console.log("Spreadsheet:", res);
-})
-.catch(err => {
-    console.error("Gagal simpan ke spreadsheet:", err);
-});
+const explanations = {
+    q1: "Korelasi Positif = Searah (X naik, Y naik).",
+    q2: "Rentang korelasi selalu -1 hingga 1.",
+    q3: "KD = 0,5² × 100% = 25%.",
+    q4: "Populasi menggunakan simbol Yunani ρ (rho).",
+    q5: "Acak berarti tidak ada pola linear (r ≈ 0).",
+    q6: "Nilai r negatif menunjukkan hubungan berlawanan arah."
+};
 
+function submitQuiz() {
+    const namaInput = document.getElementById('namaSiswa');
+    const nama = namaInput.value.trim();
 
+    if (!nama) {
+        alert("Mohon isi Nama Lengkap terlebih dahulu!");
+        namaInput.focus();
+        return;
+    }
+
+    const form = document.getElementById('quizForm');
+    const formData = new FormData(form);
+
+    const totalSoal = Object.keys(answers).length;
+    const skorPerSoal = 100 / totalSoal;
+    let score = 0;
+
+    for (let i = 1; i <= totalSoal; i++) {
+        const qKey = `q${i}`;
+        const userAnswer = formData.get(qKey);
+        const feedbackDiv = document.getElementById(`feedback-q${i}`);
+
+        // Reset feedback
+        feedbackDiv.classList.add('hidden');
+        feedbackDiv.classList.remove(
+            'bg-green-50','border-green-200',
+            'bg-red-50','border-red-200'
+        );
+
+        if (!userAnswer) {
+            feedbackDiv.classList.remove('hidden');
+            feedbackDiv.innerHTML = `
+                <div class="text-yellow-700 font-semibold">
+                    ⚠️ Soal belum dijawab
+                </div>`;
+            feedbackDiv.classList.add('bg-yellow-50', 'border-yellow-200');
+            continue;
+        }
+
+        feedbackDiv.classList.remove('hidden');
+
+        if (userAnswer === answers[qKey]) {
+            score += skorPerSoal;
+            feedbackDiv.innerHTML = `
+                <div class="flex items-center gap-2 font-bold text-green-700 mb-1">
+                    ✔ Benar
+                </div>
+                <div class="text-green-800">${explanations[qKey]}</div>`;
+            feedbackDiv.classList.add('bg-green-50', 'border-green-200');
+        } else {
+            feedbackDiv.innerHTML = `
+                <div class="flex items-center gap-2 font-bold text-red-700 mb-1">
+                    ✖ Kurang Tepat
+                </div>
+                <div class="text-red-800">${explanations[qKey]}</div>`;
+            feedbackDiv.classList.add('bg-red-50', 'border-red-200');
+        }
+    }
+
+    // Hasil
+    document.getElementById('scoreResult').classList.remove('hidden');
+    document.getElementById('finalScore').innerText = Math.round(score);
+    document.getElementById('resultNameDisplay').innerText = `Siswa: ${nama}`;
+
+    // Analisis
+    let analysis = "";
+    if (score === 100) {
+        analysis = `Luar biasa, <strong>${nama}</strong>! Kamu menjawab semua soal dengan sempurna.`;
+    } else if (score >= 80) {
+        analysis = `Kerja bagus, <strong>${nama}</strong>! Pemahamanmu sudah sangat solid.`;
+    } else if (score >= 60) {
+        analysis = `Halo <strong>${nama}</strong>, kamu sudah memahami dasar-dasarnya, tapi masih perlu pendalaman.`;
+    } else {
+        analysis = `Tetap semangat, <strong>${nama}</strong>! Coba pelajari kembali materi dasarnya ya.`;
+    }
+
+    document.getElementById('analysisText').innerHTML = analysis;
+    document.getElementById('scoreResult').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+    const totalSoal = Object.keys(answers).length;
+    document.getElementById('quizForm').reset();
+    document.getElementById('scoreResult').classList.add('hidden');
+
+    for (let i = 1; i <= totalSoal; i++) {
+        const feedback = document.getElementById(`feedback-q${i}`);
+        feedback.classList.add('hidden');
+    }
+
+    window.scrollTo({
+        top: document.getElementById('lkpd').offsetTop,
+        behavior: 'smooth'
+    });
+}
     </script>
 </body>
 </html>
