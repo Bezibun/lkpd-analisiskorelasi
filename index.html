@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Korelasi - Matematika Kelas 10</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js untuk Grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (untuk ikon navbar yang lebih bagus) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- MathJax untuk rumus matematika -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            light: '#fde68a', // Kuning lembut
+                            DEFAULT: '#fbbf24', // Kuning emas
+                            dark: '#d97706', // Emas tua
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(59, 130, 246, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+        
+        .formula-card {
+            background: #ffffff;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        canvas {
+            max-height: 250px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Modern Navbar -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-brand-600 text-white p-2 rounded-lg shadow-glow">
+                        <i class="ph-bold ph-trend-up text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl tracking-tight text-slate-900 leading-none">StatMatika</h1>
+                        <span class="text-xs text-brand-600 font-semibold tracking-wide">KELAS 10 SMA</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-1 bg-slate-100/50 p-1.5 rounded-full border border-slate-200/60">
+                    <a href="#diagram" class="px-5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-brand-700 hover:bg-white hover:shadow-sm transition-all duration-200">Diagram</a>
+                    <a href="#pearson" class="px-5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-brand-700 hover:bg-white hover:shadow-sm transition-all duration-200">Pearson (r)</a>
+                    <a href="#determinasi" class="px-5 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-brand-700 hover:bg-white hover:shadow-sm transition-all duration-200">Determinasi</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#lkpd" class="flex items-center gap-2 bg-slate-900 text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-brand-600 hover:shadow-glow hover:-translate-y-0.5 transition-all duration-300">
+                        <i class="ph-bold ph-pencil-simple"></i>
+                        <span>Mulai Kuis</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-slate-700 p-2 hover:bg-slate-100 rounded-lg transition">
+                    <i class="ph-bold ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#diagram" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-slate-50 text-slate-700 font-medium">📉 Diagram Pencar</a>
+                <a href="#pearson" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-slate-50 text-slate-700 font-medium">📐 Korelasi Pearson</a>
+                <a href="#determinasi" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-slate-50 text-slate-700 font-medium">📊 Determinasi</a>
+                <div class="pt-2 border-t border-slate-100 mt-2">
+                    <a href="#lkpd" onclick="toggleMobileMenu()" class="block w-full text-center bg-brand-600 text-white px-4 py-3 rounded-xl font-bold shadow-md active:scale-95 transition">
+                        Mulai Kuis & LKPD
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-white z-0"></div>
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-brand-100/30 rounded-l-[100px] z-0 blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 pt-16 pb-20 relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wider mb-4 border border-brand-200">
+                MATEMATIKA FASE E
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
+                Analisis <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-500">Korelasi</span> Data
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Temukan hubungan tersembunyi antara dua variabel. Apakah semakin sering berlatih membuat nilaimu semakin tinggi? Mari buktikan dengan data!
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#diagram" class="px-8 py-3.5 rounded-full bg-brand-600 text-white font-bold shadow-lg shadow-brand-500/30 hover:bg-brand-700 hover:scale-105 transition duration-300">
+                    Pelajari Materi
+                </a>
+                <a href="#lkpd" class="px-8 py-3.5 rounded-full bg-white text-slate-700 font-bold border border-slate-200 hover:border-brand-300 hover:text-brand-600 hover:bg-brand-50 transition duration-300">
+                    Uji Kemampuan
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12 space-y-24">
+
+        <!-- 1. Diagram Pencar -->
+        <section id="diagram" class="scroll-mt-28">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600">
+                    <span class="font-bold text-xl">1</span>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900">Diagram Pencar (Scatter Plot)</h2>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-soft">
+                <p class="mb-8 text-slate-600 text-lg">
+                    Langkah pertama analisis korelasi adalah melihat pola sebaran data (titik-titik) pada sumbu X dan Y.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Positif -->
+                    <div class="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-green-400 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800">Korelasi Positif</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-green-100 text-green-700 rounded">Searah</span>
+                        </div>
+                        <div class="h-48 w-full">
+                            <canvas id="chartPositive"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4">Variabel X naik, Y juga naik.</p>
+                    </div>
+                    
+                    <!-- Negatif -->
+                    <div class="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-red-400 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800">Korelasi Negatif</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-red-100 text-red-700 rounded">Berlawanan</span>
+                        </div>
+                        <div class="h-48 w-full">
+                            <canvas id="chartNegative"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4">Variabel X naik, Y malah turun.</p>
+                    </div>
+
+                    <!-- Tidak Ada -->
+                    <div class="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800">Nihil / Acak</h3>
+                            <span class="text-xs font-bold px-2 py-1 bg-slate-100 text-slate-600 rounded">Abstrak</span>
+                        </div>
+                        <div class="h-48 w-full">
+                            <canvas id="chartNone"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-4">Tidak ada pola yang jelas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Pearson -->
+        <section id="pearson" class="scroll-mt-28">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600">
+                    <span class="font-bold text-xl">2</span>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900">Koefisien Pearson (r)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                <!-- Materi -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-soft h-full">
+                    <h3 class="font-bold text-xl text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="ph-fill ph-function text-brand-500"></i> Rumus & Konsep
+                    </h3>
+                    <p class="text-slate-600 mb-6">
+                        Menghitung kekuatan hubungan secara presisi menggunakan angka. Nilai <strong>r</strong> selalu berada di antara <strong>-1</strong> sampai <strong>1</strong>.
+                    </p>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-6 overflow-x-auto">
+                        $$r = \frac{n(\sum xy) - (\sum x)(\sum y)}{\sqrt{[n\sum x^2 - (\sum x)^2][n\sum y^2 - (\sum y)^2]}}$$
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-green-50 border border-green-100 text-green-800">
+                            <strong>Mendekati +1</strong><br>Hubungan positif sangat kuat.
+                        </div>
+                        <div class="p-4 rounded-xl bg-red-50 border border-red-100 text-red-800">
+                            <strong>Mendekati -1</strong><br>Hubungan negatif sangat kuat.
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 sm:col-span-2">
+                            <strong>Mendekati 0</strong><br>Tidak ada hubungan (korelasi lemah).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kalkulator -->
+                <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+                    <!-- Deco Circles -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500 rounded-full blur-3xl opacity-20 -mr-10 -mt-10"></div>
+                    
+                    <h3 class="font-bold text-xl mb-1 flex items-center gap-2 relative z-10">
+                        <i class="ph-fill ph-calculator text-brand-400"></i> Kalkulator Pearson
+                    </h3>
+                    <p class="text-slate-400 text-sm mb-6 relative z-10">Masukkan data untuk mencoba perhitungan otomatis.</p>
+                    
+                    <div class="space-y-5 relative z-10">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-200 uppercase tracking-wider mb-2">Data Variabel X</label>
+                            <input type="text" id="dataX" value="4, 5, 6, 7, 8" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition font-mono" placeholder="2, 4, 6...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-200 uppercase tracking-wider mb-2">Data Variabel Y</label>
+                            <input type="text" id="dataY" value="12, 15, 17, 22, 24" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition font-mono" placeholder="10, 20, 30...">
+                        </div>
+                        <button onclick="calculateCorrelation()" class="w-full bg-brand-500 hover:bg-brand-400 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-brand-500/20 active:translate-y-0.5">
+                            Hitung Nilai r Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Hasil -->
+                    <div id="resultBox" class="hidden mt-6 bg-slate-800/50 p-5 rounded-xl border border-slate-700 backdrop-blur-sm animate-fade-in-up">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-slate-400 text-sm">Nilai Koefisien (r)</span>
+                            <span id="rValue" class="text-3xl font-bold text-brand-400 font-mono">0.00</span>
+                        </div>
+                        <div class="h-1 w-full bg-slate-700 rounded-full overflow-hidden mb-2">
+                            <div id="rBar" class="h-full bg-brand-500 transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                        <p id="rInterpretation" class="text-right text-sm font-medium text-white">-</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Determinasi -->
+        <section id="determinasi" class="scroll-mt-28">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600">
+                    <span class="font-bold text-xl">3</span>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900">Koefisien Determinasi (R²)</h2>
+            </div>
+
+            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl p-8 md:p-12 border border-emerald-100">
+                <div class="flex flex-col md:flex-row gap-10 items-center">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-emerald-900 mb-4">Seberapa besar pengaruhnya?</h3>
+                        <p class="text-emerald-800/80 mb-6 leading-relaxed">
+                            Jika nilai korelasi adalah hubungan, maka <strong>Determinasi</strong> adalah persentase pengaruh. Ini menjawab pertanyaan: "Berapa persen nilai Y dipengaruhi oleh X?"
+                        </p>
+                        <div class="inline-flex items-center gap-4 bg-white px-6 py-4 rounded-xl shadow-sm border border-emerald-100">
+                            <span class="font-bold text-emerald-600">RUMUS</span>
+                            <span class="h-6 w-px bg-slate-200"></span>
+                            <span class="font-mono text-lg text-slate-700">KD = r² × 100%</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-80 bg-white p-6 rounded-2xl shadow-md border border-emerald-100 text-center relative">
+                        <div class="absolute -top-3 -right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm">CONTOH</div>
+                        <p class="text-slate-500 text-sm mb-2">Jika r = 0.8</p>
+                        <div class="text-4xl font-extrabold text-emerald-600 mb-1">64%</div>
+                        <p class="text-xs text-slate-400">Faktor X mempengaruhi Y sebesar 64%.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LKPD / Kuis Section -->
+        <section id="lkpd" class="scroll-mt-24">
+            <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden border border-slate-200">
+                
+                <!-- Header Kuis -->
+                <div class="bg-slate-900 p-8 md:p-12 text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    <div class="relative z-10">
+                        <span class="text-brand-400 font-bold tracking-widest text-sm uppercase mb-2 block">Tantangan Belajar</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Lembar Kerja & Kuis Interaktif</h2>
+                        <p class="text-slate-300 max-w-xl mx-auto">
+                            Silakan isi identitasmu terlebih dahulu sebelum mengerjakan soal-soal di bawah ini.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-12 bg-white">
+                    <form id="quizForm" class="max-w-3xl mx-auto space-y-10">
+                        
+                        <!-- Input Nama -->
+                        <div class="bg-brand-50 p-6 rounded-2xl border border-brand-100">
+                            <label for="namaSiswa" class="block text-brand-900 font-bold mb-2">Nama Lengkap Siswa</label>
+                            <input type="text" id="namaSiswa" required 
+                                class="w-full px-5 py-3 rounded-xl border border-brand-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition bg-white text-lg placeholder-slate-400" 
+                                placeholder="Ketik namamu di sini...">
+                            <p class="text-xs text-brand-600 mt-2 flex items-center gap-1">
+                                <i class="ph-fill ph-info"></i> Wajib diisi untuk melihat analisis hasil.
+                            </p>
+                        </div>
+
+                        <!-- Pertanyaan Loop -->
+                        <div class="space-y-8">
+                            <!-- Soal 1 -->
+                            <div class="quiz-item">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded text-sm mt-0.5">01</span>
+                                    <p class="font-bold text-lg text-slate-800">Apa yang dimaksud dengan korelasi positif?</p>
+                                </div>
+                                <div class="space-y-3 pl-11">
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q1" value="A" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">Jika variabel X naik, variabel Y turun.</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q1" value="B" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">Jika variabel X naik, variabel Y juga naik.</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q1" value="C" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">Tidak ada hubungan antara X dan Y.</span>
+                                    </label>
+                                </div>
+                                <div id="feedback-q1" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
+                            </div>
+
+                            <!-- Soal 2 -->
+                            <div class="quiz-item">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded text-sm mt-0.5">02</span>
+                                    <p class="font-bold text-lg text-slate-800">Nilai koefisien korelasi (r) berkisar antara...</p>
+                                </div>
+                                <div class="space-y-3 pl-11">
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q2" value="A" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">0 sampai 1</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q2" value="B" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">-1 sampai 1</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q2" value="C" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">-100 sampai 100</span>
+                                    </label>
+                                </div>
+                                <div id="feedback-q2" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
+                            </div>
+
+                            <!-- Soal 3 -->
+                            <div class="quiz-item">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded text-sm mt-0.5">03</span>
+                                    <p class="font-bold text-lg text-slate-800">Jika nilai r = 0.5, berapakah koefisien determinasinya (KD)?</p>
+                                </div>
+                                <div class="space-y-3 pl-11">
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q3" value="A" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">25%</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q3" value="B" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">50%</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q3" value="C" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">5%</span>
+                                    </label>
+                                </div>
+                                <div id="feedback-q3" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
+                            </div>
+
+                             <!-- Soal 4 -->
+                             <div class="quiz-item">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded text-sm mt-0.5">04</span>
+                                    <p class="font-bold text-lg text-slate-800">Manakah simbol untuk koefisien korelasi populasi?</p>
+                                </div>
+                                <div class="space-y-3 pl-11">
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q4" value="A" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">r (kecil)</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q4" value="B" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">ρ (rho)</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q4" value="C" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">σ (sigma)</span>
+                                    </label>
+                                </div>
+                                <div id="feedback-q4" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
+                            </div>
+
+                             <!-- Soal 5 -->
+                             <div class="quiz-item">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-0.5 rounded text-sm mt-0.5">05</span>
+                                    <p class="font-bold text-lg text-slate-800">Jika titik-titik pada diagram pencar menyebar acak tanpa pola, maka r mendekati...</p>
+                                </div>
+                                <div class="space-y-3 pl-11">
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q5" value="A" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">1</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q5" value="B" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">-1</span>
+                                    </label>
+                                    <label class="group flex items-center gap-4 p-4 border border-slate-200 rounded-xl cursor-pointer transition-all hover:bg-brand-50 hover:border-brand-200">
+                                        <input type="radio" name="q5" value="C" class="w-5 h-5 text-brand-600 focus:ring-brand-500 border-slate-300">
+                                        <span class="text-slate-700 group-hover:text-slate-900">0</span>
+                                    </label>
+                                </div>
+                                <div id="feedback-q5" class="hidden mt-3 ml-11 p-4 rounded-xl text-sm border"></div>
+                            </div>
+
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-slate-100">
+                            <button type="button" onclick="submitQuiz()" class="flex-1 bg-slate-900 text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:bg-brand-600 transition transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                                <i class="ph-bold ph-paper-plane-right"></i> Kirim Jawaban
+                            </button>
+                            <button type="button" onclick="resetQuiz()" class="px-8 py-4 rounded-xl font-bold text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition">
+                                Ulangi
+                            </button>
+                        </div>
+
+                        <!-- Analysis Result -->
+                        <div id="scoreResult" class="hidden mt-10 text-center animate-fade-in-up">
+                            <div class="bg-gradient-to-br from-brand-600 to-indigo-700 text-white p-1 rounded-[2rem] shadow-2xl">
+                                <div class="bg-slate-900 rounded-[1.8rem] p-8 md:p-10 relative overflow-hidden">
+                                    <!-- Confetti Effect (CSS only visual) -->
+                                    <div class="absolute top-0 left-0 w-full h-full opacity-20 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+                                    
+                                    <h3 class="text-2xl font-bold mb-2">Hasil Analisis Kemampuan</h3>
+                                    <div class="text-brand-300 text-lg mb-6" id="resultNameDisplay">Siswa: -</div>
+                                    
+                                    <div class="flex justify-center items-baseline gap-2 mb-6">
+                                        <span class="text-6xl font-extrabold text-white" id="finalScore">0</span>
+                                        <span class="text-xl text-slate-400">/ 100</span>
+                                    </div>
+
+                                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/10">
+                                        <p id="analysisText" class="text-lg leading-relaxed text-slate-100">
+                                            Analisis sedang dimuat...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-20">
+        <div class="container mx-auto px-4 py-12 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="bg-brand-600 text-white p-1.5 rounded-lg">
+                    <i class="ph-bold ph-trend-up"></i>
+                </div>
+                <span class="font-bold text-xl text-slate-900">StatMatika</span>
+            </div>
+            <p class="text-slate-500 text-sm mb-6">Media Pembelajaran Digital Matematika SMA Kelas 10</p>
+            <div class="text-xs text-slate-400">
+                &copy; 2025 ozanptrdev.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 1. INISIALISASI GRAFIK SCATTER PLOT ---
+        const configChart = (data, color, label) => ({
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: label,
+                    data: data,
+                    backgroundColor: color,
+                    borderColor: color,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { type: 'linear', position: 'bottom', grid: { display: false } },
+                    y: { grid: { color: '#f1f5f9' } }
+                }
+            }
+        });
+
+        // Data Dummy
+        const dataPositive = Array.from({length: 20}, (_, i) => ({x: i, y: i + Math.random() * 5}));
+        const dataNegative = Array.from({length: 20}, (_, i) => ({x: i, y: 20 - i + Math.random() * 5}));
+        const dataNone = Array.from({length: 20}, (_, i) => ({x: Math.random() * 20, y: Math.random() * 20}));
+
+        new Chart(document.getElementById('chartPositive'), configChart(dataPositive, '#16a34a', 'Positif'));
+        new Chart(document.getElementById('chartNegative'), configChart(dataNegative, '#dc2626', 'Negatif'));
+        new Chart(document.getElementById('chartNone'), configChart(dataNone, '#64748b', 'Tidak Ada'));
+
+
+        // --- 2. KALKULATOR PEARSON ---
+        function calculateCorrelation() {
+            let xInput = document.getElementById('dataX').value;
+            let yInput = document.getElementById('dataY').value;
+
+            let x = xInput.split(',').map(n => parseFloat(n.trim()));
+            let y = yInput.split(',').map(n => parseFloat(n.trim()));
+
+            if (x.length !== y.length) { alert("Jumlah data X dan Y harus sama!"); return; }
+            if (x.some(isNaN) || y.some(isNaN)) { alert("Pastikan semua input adalah angka!"); return; }
+            if (x.length < 2) { alert("Masukkan minimal 2 pasang data."); return; }
+
+            let n = x.length;
+            let sumX = x.reduce((a, b) => a + b, 0);
+            let sumY = y.reduce((a, b) => a + b, 0);
+            let sumXY = x.reduce((acc, val, i) => acc + (val * y[i]), 0);
+            let sumX2 = x.reduce((acc, val) => acc + (val * val), 0);
+            let sumY2 = y.reduce((acc, val) => acc + (val * val), 0);
+
+            let numerator = (n * sumXY) - (sumX * sumY);
+            let denominator = Math.sqrt(((n * sumX2) - (sumX * sumX)) * ((n * sumY2) - (sumY * sumY)));
+
+            if (denominator === 0) { alert("Data seragam, penyebut 0."); return; }
+
+            let r = numerator / denominator;
+            let rRounded = r.toFixed(3);
+
+            let interpretation = "";
+            let absR = Math.abs(r);
+            if (absR >= 0.8) interpretation = "Sangat Kuat";
+            else if (absR >= 0.6) interpretation = "Kuat";
+            else if (absR >= 0.4) interpretation = "Sedang";
+            else if (absR >= 0.2) interpretation = "Lemah";
+            else interpretation = "Sangat Lemah / Tidak Ada";
+
+            if (r > 0) interpretation += " (Positif)";
+            if (r < 0) interpretation += " (Negatif)";
+
+            // Update UI
+            document.getElementById('resultBox').classList.remove('hidden');
+            document.getElementById('rValue').innerText = rRounded;
+            document.getElementById('rInterpretation').innerText = interpretation;
+            
+            // Animasi Bar
+            let percentage = (absR * 100) + "%";
+            document.getElementById('rBar').style.width = percentage;
+        }
+
+        // --- 3. SISTEM KUIS ---
+        const answers = { q1: 'B', q2: 'B', q3: 'A', q4: 'B', q5: 'C' };
+        const explanations = {
+            q1: "Korelasi Positif = Searah (X naik, Y naik).",
+            q2: "Rentang korelasi selalu -1 hingga 1.",
+            q3: "KD = 0.5² × 100% = 25%.",
+            q4: "Populasi menggunakan simbol Yunani ρ (rho).",
+            q5: "Acak berarti tidak ada pola linear (r ≈ 0)."
+        };
+
+        function submitQuiz() {
+            // Validasi Nama
+            const namaInput = document.getElementById('namaSiswa');
+            const nama = namaInput.value.trim();
+            if (!nama) {
+                alert("Mohon isi Nama Lengkap terlebih dahulu!");
+                namaInput.focus();
+                return;
+            }
+
+            let score = 0;
+            let total = 5;
+            let form = document.getElementById('quizForm');
+            let formData = new FormData(form);
+
+            // Cek Jawaban
+            for (let i = 1; i <= total; i++) {
+                let qKey = `q${i}`;
+                let userAnswer = formData.get(qKey);
+                let feedbackDiv = document.getElementById(`feedback-q${i}`);
+                
+                // Reset styling
+                feedbackDiv.classList.add('hidden');
+                feedbackDiv.className = "hidden mt-3 ml-11 p-4 rounded-xl text-sm border";
+
+                if (userAnswer) {
+                    feedbackDiv.classList.remove('hidden');
+                    if (userAnswer === answers[qKey]) {
+                        score += 20;
+                        feedbackDiv.innerHTML = `<div class="flex items-center gap-2 font-bold text-green-700 mb-1"><i class="ph-bold ph-check-circle"></i> Benar</div><div class="text-green-800">${explanations[qKey]}</div>`;
+                        feedbackDiv.classList.add('bg-green-50', 'border-green-200');
+                    } else {
+                        feedbackDiv.innerHTML = `<div class="flex items-center gap-2 font-bold text-red-700 mb-1"><i class="ph-bold ph-x-circle"></i> Kurang Tepat</div><div class="text-red-800">${explanations[qKey]}</div>`;
+                        feedbackDiv.classList.add('bg-red-50', 'border-red-200');
+                    }
+                }
+            }
+
+            // Tampilkan Hasil & Analisis
+            document.getElementById('scoreResult').classList.remove('hidden');
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('resultNameDisplay').innerText = `Siswa: ${nama}`;
+            
+            // Logika Analisis Deskriptif
+            let analysis = "";
+            if (score === 100) {
+                analysis = `Luar biasa, <strong>${nama}</strong>! Kamu menjawab semua soal dengan sempurna. Ini menunjukkan pemahaman konsep korelasi, perhitungan Pearson, dan determinasi yang sangat matang. Kamu siap untuk materi statistik tingkat lanjut!`;
+            } else if (score >= 80) {
+                analysis = `Kerja bagus, <strong>${nama}</strong>! Pemahamanmu sudah sangat solid. Hanya ada sedikit kesalahan kecil, mungkin karena kurang teliti. Coba tinjau kembali bagian yang salah, kamu pasti bisa sempurna di kesempatan berikutnya!`;
+            } else if (score >= 60) {
+                analysis = `Halo <strong>${nama}</strong>, kamu sudah memahami dasar-dasarnya dengan cukup baik. Namun, ada beberapa konsep spesifik (mungkin rumus atau interpretasi) yang perlu diperdalam lagi. Jangan ragu membaca ulang materi di atas ya.`;
+            } else {
+                analysis = `Tetap semangat, <strong>${nama}</strong>! Sepertinya materi ini masih baru buatmu. Jangan khawatir, statistik memang butuh ketelitian. Coba perhatikan lagi grafik dan rumus dasarnya pelan-pelan, lalu coba kuis ini lagi.`;
+            }
+            
+            document.getElementById('analysisText').innerHTML = analysis;
+            
+            // Scroll ke hasil
+            document.getElementById('scoreResult').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('scoreResult').classList.add('hidden');
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`feedback-q${i}`).classList.add('hidden');
+            }
+            window.scrollTo({ top: document.getElementById('lkpd').offsetTop, behavior: 'smooth' });
+        }
+
+
+
+        // === KIRIM DATA KE GOOGLE SHEET ===
+const payload = {
+    nama: nama,
+    q1: formData.get("q1"),
+    q2: formData.get("q2"),
+    q3: formData.get("q3"),
+    q4: formData.get("q4"),
+    q5: formData.get("q5")
+};
+
+// === KIRIM DATA KE GOOGLE SHEET ===
+fetch(
+  "https://script.google.com/macros/s/AKfycbyOUjR9H35ZHWnsrAJhBVkjT5IUxAT1L8XngB9jA6aCh1la4DQwfUWGJu0sjqHePD1TXQ/exec",
+  {
+    method: "POST",
+    body: formData // ⬅️ PENTING
+  }
+)
+.then(res => res.text())
+.then(res => {
+    console.log("Spreadsheet:", res);
+})
+.catch(err => {
+    console.error("Gagal simpan ke spreadsheet:", err);
+});
+
+
+    </script>
+</body>
+</html>
